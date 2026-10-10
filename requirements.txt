@@ -1,0 +1,4 @@
+# The command line tool only needs Python 3.10+. These are for the web app and tests.
+streamlit>=1.38
+pandas>=2.0
+pytest>=8.0

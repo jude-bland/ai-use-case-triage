@@ -1,0 +1,16 @@
+# Local register database (contains your own submissions)
+register.db
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets and editor files
+.env
+.DS_Store
+.vscode/
+.idea/

@@ -14,7 +14,7 @@ A tool that rates proposed AI use cases **🟢 Green, 🟠 Amber or 🔴 Red** d
 
 When employees start using AI, a governance team quickly gets a queue of ideas: chatbots, CV screeners, meeting summarisers, image generators. Most are low risk, a few need careful controls, and some aren't allowed at all. Reviewing every one by hand from scratch is slow and inconsistent.
 
-I worked on exactly this problem at Version 1, assessing employee-submitted AI use cases and running them through Credo AI to automate the governance process. This project is my own independent version of that idea, built from scratch to show how the triage logic works. It doesn't contain any code, data or content from Version 1 or Credo AI.
+This project is my own independent version of an idea that I worked on previously, built from scratch to show how the triage logic works. It doesn't contain any code, data or content from Version 1 or Credo AI.
 
 ## How it works
 

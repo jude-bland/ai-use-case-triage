@@ -9,20 +9,20 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from triage import Rating, UseCase, assess, govuk, register
+from triage import Rating, UseCase, assess, design, register
 from triage.batch import load_csv
 from triage.questions import EXCEPTION_QUESTIONS, HIGH_RISK_DOMAINS, SECTIONS
 
 DB_PATH = Path("register.db")
 EXAMPLES = Path(__file__).parent / "examples" / "use_cases.csv"
-COLOURS = {Rating.GREEN: govuk.GREEN, Rating.AMBER: govuk.ORANGE, Rating.RED: govuk.RED}
+COLOURS = {Rating.GREEN: design.GREEN, Rating.AMBER: design.ORANGE, Rating.RED: design.RED}
 
 st.set_page_config(page_title="AI Use Case Triage", page_icon="🛡️", layout="wide")
-st.markdown(govuk.CSS, unsafe_allow_html=True)
+st.markdown(design.CSS, unsafe_allow_html=True)
 
 
 def rating_pill(rating: Rating) -> str:
-    return govuk.tag(rating.name)
+    return design.tag(rating.name)
 
 
 def yes_no(q) -> bool:
@@ -39,7 +39,7 @@ def result_card(result) -> None:
         <div class="govuk-panel" style="--c:{colour}">
           <div class="caption">{escape(result.use_case.title)}</div>
           <div class="rating">{result.rating.label}</div>
-          {govuk.summary_list([("EU AI Act", result.ai_act_tier), ("Decision", result.decision)])}
+          {design.summary_list([("EU AI Act", result.ai_act_tier), ("Decision", result.decision)])}
         </div>
         """,
         unsafe_allow_html=True,
@@ -59,9 +59,9 @@ def result_card(result) -> None:
     st.markdown("\n".join(f"{i}. {s}" for i, s in enumerate(result.next_steps, 1)))
 
 
-st.markdown(govuk.header("AI Use Case Triage"), unsafe_allow_html=True)
+st.markdown(design.header("AI Use Case Triage"), unsafe_allow_html=True)
 st.markdown(
-    govuk.phase_banner("This is a screening aid for governance teams. It is not legal advice."),
+    design.phase_banner("This is a screening aid for governance teams. It is not legal advice."),
     unsafe_allow_html=True,
 )
 st.title("Rate an AI use case")

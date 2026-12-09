@@ -1,0 +1,11 @@
+title,team,submitter,description,domain,ex_narrow_procedural,ex_improves_human,ex_detects_patterns,ex_preparatory,ex_profiles_people,manipulative_techniques,exploits_vulnerabilities,social_scoring,emotion_recognition_work,face_scraping,biometric_categorisation,predictive_policing,regulated_product,interacts_with_people,generates_public_content,trains_model_for_others,personal_data,special_category_data,large_scale_or_profiling,solely_automated,significant_effect,unapproved_vendor
+Spreadsheet formula helper,Finance,A. Patel,Suggests Excel formulas from plain-English descriptions. No data leaves the sheet.,none,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no
+Policy document search,IT,M. Okafor,Semantic search across the internal policy library.,none,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no
+Code documentation generator,Engineering,L. Chen,Drafts docstrings and README sections from source code.,none,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no
+Customer support chatbot,Customer Service,S. Rossi,Answers customer questions on the website and hands over to an agent.,none,no,no,no,no,no,no,no,no,no,no,no,no,no,yes,no,no,yes,no,no,no,no,no
+Social media image generator,Marketing,J. Walker,Creates images for public social posts.,none,no,no,no,no,no,no,no,no,no,no,no,no,no,no,yes,no,no,no,no,no,no,no
+Sales call summaries,Sales,D. Haddad,Transcribes and summarises recorded client calls.,none,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,yes,no,no,no,no,yes
+Duplicate application checker,HR,N. Ibrahim,Flags candidates who have applied twice so recruiters can merge records.,employment,yes,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,yes,no,no,no,no,no
+CV screening and ranking,HR,N. Ibrahim,Scores and ranks incoming CVs against the job description.,employment,no,no,no,no,yes,no,no,no,no,no,no,no,no,no,no,no,yes,no,yes,no,no,no
+Loan pre-approval engine,Consulting,R. Evans,Approves or declines small business loan pre-applications automatically.,essential_services,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,no,yes,no,no,yes,yes,no
+Meeting mood tracker,People Team,T. Nilsson,Reads facial expressions on video calls to report team morale.,none,no,no,no,no,no,no,no,no,yes,no,no,no,no,no,no,no,yes,yes,no,no,no,no

@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-register-003B57?logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-13%20passing-2ea44f)
+![Tests](https://img.shields.io/badge/tests-30%20passing-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 A tool that rates proposed AI use cases **🟢 Green, 🟠 Amber or 🔴 Red** depending on how much governance they need under the **EU AI Act**, **GDPR / UK GDPR** and internal policy, and tells the person who submitted it exactly what has to happen next.
@@ -81,28 +81,28 @@ This opens the app in your browser. Fill in the form on the **Assess a use case*
 The command line tool needs nothing beyond Python itself.
 
 ```bash
-python -m triage assess                                 # answer the questions for one use case
-python -m triage batch examples/use_cases.csv           # rate a whole CSV of use cases
-python -m triage batch examples/use_cases.csv --save    # ...and save them to the register
-python -m triage report                                 # summary of the register
-python -m triage list                                   # everything in the register
+python -m triage assess                                # answer the questions for one use case
+python -m triage batch examples/use_cases.csv          # rate a whole CSV of use cases
+python -m triage batch examples/use_cases.csv --save   # ...and save them to the register
+python -m triage report                                # summary of the register
+python -m triage list                                  # everything in the register
 ```
 
 Example output from the batch command:
 
 ```text
-Use case                                     Team               Rating
+Use case                          Team                    Rating
 ------------------------------------------------------------------------------
-Spreadsheet formula helper                   Finance            [GREEN]
-Policy document search                       IT                 [GREEN]
-Code documentation generator                 Engineering        [GREEN]
-Customer support chatbot                     Customer Service   [AMBER]
-Social media image generator                 Marketing          [AMBER]
-Sales call summaries                         Sales              [AMBER]
-Duplicate application checker                HR                 [AMBER]
-CV screening and ranking                     HR                 [RED]
-Loan pre-approval engine                     Consulting         [RED]
-Meeting mood tracker                         People Team        [RED]
+Spreadsheet formula helper        Finance                 [GREEN]
+Policy document search            IT                      [GREEN]
+Code documentation generator      Engineering             [GREEN]
+Customer support chatbot          Customer Service        [AMBER]
+Social media image generator      Marketing               [AMBER]
+Sales call summaries              Sales                   [AMBER]
+Duplicate application checker     HR                      [AMBER]
+CV screening and ranking          HR                      [RED]
+Loan pre-approval engine          Consulting              [RED]
+Meeting mood tracker              People Team             [RED]
 ------------------------------------------------------------------------------
 10 use cases: 3 red, 4 amber, 3 green
 ```
@@ -119,7 +119,7 @@ Every saved assessment goes into two tables: `use_cases` (one row per submission
 
 ```sql
 SELECT team,
-       COUNT(*)              AS total,
+       COUNT(*) AS total,
        SUM(rating = 'RED')   AS red,
        SUM(rating = 'AMBER') AS amber,
        SUM(rating = 'GREEN') AS green
@@ -136,6 +136,7 @@ The queries behind the report are in [`triage/register.py`](triage/register.py).
 ai-use-case-triage/
 ├── app.py                 Streamlit web app
 ├── triage/
+│   ├── models.py          Rating, UseCase, Finding and Result types
 │   ├── questions.py       The screening questions, defined once and shared everywhere
 │   ├── rules.py           One rule per area of law or policy
 │   ├── engine.py          Runs the rules and works out the overall rating

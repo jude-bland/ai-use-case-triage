@@ -8,6 +8,8 @@
 
 A tool that rates proposed AI use cases **🟢 Green, 🟠 Amber or 🔴 Red** depending on how much governance they need under the **EU AI Act**, **GDPR / UK GDPR** and internal policy, and tells the person who submitted it exactly what has to happen next.
 
+![Rating a use case: the result, why it was rated that way and what happens next](docs/assess.png)
+
 ![The register dashboard](docs/register.png)
 
 ## Why I built this
@@ -76,6 +78,16 @@ streamlit run app.py
 
 This opens the app in your browser. Fill in the form on the **Assess a use case** tab, or go to **Register** and select **Load example use cases** to see the dashboard with ten sample submissions.
 
+### Mac app
+
+A native macOS wrapper runs the web app in its own window, with no browser tab or terminal. It needs Python 3.10 or later installed. On first launch it sets up its own environment (about a minute, needs internet).
+
+```bash
+macapp/build.sh    # creates macapp/build/AI Use Case Triage.app
+```
+
+Drag the app to `/Applications`. Your register is kept in `~/Library/Application Support/AI Use Case Triage/`. The app is only ad-hoc signed, so on another Mac right-click it and choose **Open** the first time.
+
 ### Command line
 
 The command line tool needs nothing beyond Python itself.
@@ -135,11 +147,14 @@ The queries behind the report are in [`triage/register.py`](triage/register.py).
 ```text
 ai-use-case-triage/
 ├── app.py                 Streamlit web app
+├── macapp/                Mac app wrapper (Swift) and build script
+├── .streamlit/            Light theme settings
 ├── triage/
 │   ├── models.py          Rating, UseCase, Finding and Result types
 │   ├── questions.py       The screening questions, defined once and shared everywhere
 │   ├── rules.py           One rule per area of law or policy
 │   ├── engine.py          Runs the rules and works out the overall rating
+│   ├── design.py          GOV.UK Design System styling for the web app
 │   ├── register.py        SQLite register and reporting queries
 │   ├── batch.py           CSV import
 │   └── cli.py             Command line interface
@@ -148,7 +163,8 @@ ai-use-case-triage/
 ├── tests/
 │   └── test_engine.py     Tests for every rating route
 └── docs/
-    └── register.png       Screenshot
+    ├── assess.png         Screenshot: rating a use case
+    └── register.png       Screenshot: the register
 ```
 
 ## Adding another law or policy

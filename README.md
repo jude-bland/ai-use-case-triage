@@ -80,7 +80,7 @@ This opens the app in your browser. Fill in the form on the **Assess a use case*
 
 ### Mac app
 
-A native macOS wrapper runs the web app in its own window, with no browser tab or terminal. It needs Python 3.10 or later installed. On first launch it sets up its own environment (about a minute, needs internet).
+A native macOS wrapper runs the web app in its own window, with no browser tab or terminal. **[Download the latest release](https://github.com/jude-bland/ai-use-case-triage/releases/latest)** (Apple Silicon Macs), or build it yourself below. It needs Python 3.10 or later installed. On first launch it sets up its own environment (about a minute, needs internet).
 
 ```bash
 macapp/build.sh    # creates macapp/build/AI Use Case Triage.app
